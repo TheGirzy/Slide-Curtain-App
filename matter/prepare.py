@@ -20,6 +20,11 @@ source = source.replace("    chip::DeviceLayer::PlatformMgr().AddEventHandler(",
 source = source.replace("    Server::GetInstance().GetFabricTable().AddFabricDelegate(",
                         "    (void) Server::GetInstance().GetFabricTable().AddFabricDelegate(")
 app_impl.write_text(source)
+jni = android / "java/DeviceApp-JNI.cpp"
+source = jni.read_text()
+source = source.replace("    PreServerInit();", "    (void) PreServerInit();")
+source = source.replace("    emberAfSetDeviceTypeList(", "    (void) emberAfSetDeviceTypeList(")
+jni.write_text(source)
 server = sdk / "src/app/server/Server.cpp"
 source = server.read_text()
 needle = "mCommissioningWindowManager.OpenBasicCommissioningWindow(initParams.discoveryTimeout)"
