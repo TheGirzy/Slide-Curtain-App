@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'matter/prepare.py'
+      - '.github/workflows/matter-android.yml'
 permissions:
   contents: read
 jobs:
@@ -25,9 +26,11 @@ jobs:
       - name: Build accessory and app
         run: |
           docker run --rm -v "$GITHUB_WORKSPACE:/src" -w /src/connectedhomeip ghcr.io/project-chip/chip-build-android:215 bash /src/matter/build.sh
+      - name: Check that the APK includes the ARM64 Matter library
+        run: unzip -Z1 app/build/outputs/apk/debug/app-debug.apk | grep -Fx 'lib/arm64-v8a/libDeviceApp.so'
       - uses: actions/upload-artifact@v4
         with:
-          name: Slide-Local-Matter
+          name: Slide-Local-Matter-crash-fix
           if-no-files-found: error
           path: app/build/outputs/apk/debug/app-debug.apk
       - uses: actions/upload-artifact@v4
