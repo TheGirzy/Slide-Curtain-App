@@ -1,0 +1,42 @@
+name: Package Slide Local with existing Matter SDK
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'app/**'
+      - '.github/workflows/matter-package.yml'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/download-artifact@v4
+        with:
+          name: Android-Matter-SDK
+          run-id: 47877081708
+          github-token: ${{ github.token }}
+          path: app
+      - name: Build and verify APK
+        shell: bash
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon :app:assembleDebug
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          unzip -Z1 "$apk" | grep -Fx 'lib/arm64-v8a/libDeviceApp.so'
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$apk"
+          cp "$apk" Slide-Local-0.4.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Slide-Local-0.4
+          path: Slide-Local-0.4.apk
+          if-no-files-found: error

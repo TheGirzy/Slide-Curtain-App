@@ -14,7 +14,12 @@ android {
         versionName = "0.4"
     }
     buildFeatures { compose = true }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
 }
+kotlin { jvmToolchain(17) }
 dependencies {
     implementation(fileTree("libs") { include("*.jar") })
     implementation(platform("androidx.compose:compose-bom:2025.05.01"))
