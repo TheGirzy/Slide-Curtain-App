@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: project-chip/connectedhomeip
-          ref: 5cd3edccaeea04a8cd4f56aecb97962cb1d5811fce
+          ref: 5cd3edccaeea04a8cd4f56aecb97962cb1d5811f
           path: connectedhomeip
           persist-credentials: false
       - name: Build accessory and app

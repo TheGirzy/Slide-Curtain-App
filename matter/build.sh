@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -eo pipefail
+git config --global --add safe.directory "$PWD"
 ./scripts/checkout_submodules.py --platform android --shallow
 python3 /src/matter/prepare.py "$PWD"
 source scripts/bootstrap.sh
