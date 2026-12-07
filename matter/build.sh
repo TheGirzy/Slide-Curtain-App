@@ -2,6 +2,7 @@
 set -eo pipefail
 git config --global --add safe.directory "$PWD"
 ./scripts/checkout_submodules.py --platform android --shallow
+git config --global --add safe.directory "$PWD/third_party/pigweed/repo"
 python3 /src/matter/prepare.py "$PWD"
 source scripts/bootstrap.sh
 ./scripts/build/build_examples.py --target android-arm64-virtual-device-app build
