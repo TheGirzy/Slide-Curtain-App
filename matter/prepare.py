@@ -13,6 +13,12 @@ source = build.read_text()
 needle = '    "java/AppImpl.cpp",'
 assert source.count(needle) == 1
 build.write_text(source.replace(needle, needle + '\n    "java/SlideCover.cpp",'))
+server = sdk / "src/app/server/Server.cpp"
+source = server.read_text()
+needle = "mCommissioningWindowManager.OpenBasicCommissioningWindow(initParams.discoveryTimeout)"
+assert source.count(needle) == 1
+server.write_text(source.replace(needle, "mCommissioningWindowManager.OpenBasicCommissioningWindow("
+                                 "initParams.discoveryTimeout, CommissioningWindowAdvertisement::kDnssdOnly)"))
 zap = example / "virtual-device-common/virtual-device-app.zap"
 model = json.loads(zap.read_text())
 endpoint = model["endpointTypes"][1]
