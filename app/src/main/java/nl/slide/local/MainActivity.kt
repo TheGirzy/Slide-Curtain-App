@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -16,7 +17,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
+
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -33,7 +34,12 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.STARTED) { vm.poll() } }
-        setContent { MaterialTheme { Surface(Modifier.fillMaxSize()) { App(vm) } } }
+        setContent {
+            val scheme = if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()
+            MaterialTheme(colorScheme = scheme) {
+                Surface(Modifier.fillMaxSize()) { App(vm) }
+            }
+        }
     }
 }
 
@@ -146,12 +152,14 @@ private fun MotorCard(vm: Curtains, m: Motor, configure: (() -> Unit)?) {
             }
             if (position != null) {
                 val shown = drag ?: position
+                val fabricColor = MaterialTheme.colorScheme.primary
+                val windowColor = MaterialTheme.colorScheme.surfaceVariant
                 Canvas(Modifier.fillMaxWidth().height(62.dp)) {
                     val fabric = size.width * (1f - shown)
                     val left = when(m.mounting) { "Left" -> fabric; "Right" -> 0f; else -> fabric/2 }
                     val right = fabric - left
-                    val color = Color(0xff326b66)
-                    drawRect(Color(0xffd7e5df))
+                    val color = fabricColor
+                    drawRect(windowColor)
                     drawRect(color,size=Size(left, size.height))
                     drawRect(color,Offset(size.width-right,0f),Size(right,size.height))
                 }

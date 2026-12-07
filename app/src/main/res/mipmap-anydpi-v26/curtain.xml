@@ -1,0 +1,5 @@
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/curtain_back"/>
+    <foreground android:drawable="@drawable/curtain_mark"/>
+    <monochrome android:drawable="@drawable/curtain_mark"/>
+</adaptive-icon>
