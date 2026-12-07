@@ -12,11 +12,21 @@ import kotlinx.coroutines.sync.withLock
 import org.json.JSONArray
 import org.json.JSONObject
 
-class Curtains(app: Application) : AndroidViewModel(app) {
-    private val store = EncryptedSharedPreferences.create(app, "motors",
+internal fun motorStore(app: android.content.Context) = EncryptedSharedPreferences.create(app, "motors",
         MasterKey.Builder(app).setKeyScheme(MasterKey.KeyScheme.AES256_GCM).build(),
         EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
         EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM)
+internal fun savedMotors(store: android.content.SharedPreferences): List<Motor> {
+    val rows = JSONArray(store.getString("list", "[]"))
+    return List(rows.length()) { index ->
+        val row = rows.getJSONObject(index)
+        Motor(row.getString("ip"), row.getString("code"), row.getString("name"),
+            row.getString("id"), row.getString("mount"), row.getBoolean("invert"))
+    }
+}
+
+class Curtains(app: Application) : AndroidViewModel(app) {
+    private val store = motorStore(app)
     val motors = mutableStateListOf<Motor>()
     val positions = mutableStateMapOf<String, Double>()
     val errors = mutableStateMapOf<String, String>()
@@ -24,14 +34,7 @@ class Curtains(app: Application) : AndroidViewModel(app) {
     private val locks = mutableMapOf<String, Mutex>()
     private fun lock(m: Motor) = locks.getOrPut(m.id) { Mutex() }
 
-    init {
-        val array = JSONArray(store.getString("list", "[]"))
-        repeat(array.length()) {
-            val row = array.getJSONObject(it)
-            motors += Motor(row.getString("ip"), row.getString("code"), row.getString("name"),
-                row.getString("id"), row.getString("mount"), row.getBoolean("invert"))
-        }
-    }
+    init { motors.addAll(savedMotors(store)) }
 
     fun save(m: Motor) {
         val index = motors.indexOfFirst { it.id == m.id }

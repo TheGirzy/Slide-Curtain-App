@@ -1,0 +1,18 @@
+[Unit]
+Description=Slide Local household relay
+After=network.target
+
+[Service]
+User=slide-relay
+Group=slide-relay
+WorkingDirectory=/var/lib/slide-relay
+Environment=SLIDE_CONFIG=/var/lib/slide-relay/slide-private.json
+ExecStart=/usr/bin/node /opt/slide-relay/server.mjs
+Restart=on-failure
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/slide-relay
+
+[Install]
+WantedBy=multi-user.target
