@@ -39,6 +39,12 @@ builder.write_text(source.replace(needle, needle + '        if self.app.ExampleN
                                   '            return\n'))
 zap = example / "virtual-device-common/virtual-device-app.zap"
 model = json.loads(zap.read_text())
+root_endpoint = next(item for item in model["endpoints"] if item["endpointId"] == 0)
+root_clusters = model["endpointTypes"][root_endpoint["endpointTypeIndex"]]["clusters"]
+# Both optional locale clusters require a DeviceInfoProvider absent in the Android server.
+for cluster in root_clusters:
+    if cluster["code"] in {0x002B, 0x002C}:
+        cluster["enabled"] = 0
 endpoint = model["endpointTypes"][1]
 kind = dict(endpoint["deviceTypeRef"], code=514, name="MA-windowcovering", label="MA-windowcovering")
 endpoint.update(deviceTypeRef=kind, deviceTypes=[kind], deviceVersions=[3], deviceIdentifiers=[514],

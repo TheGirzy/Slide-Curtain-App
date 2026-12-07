@@ -1,6 +1,9 @@
 name: Build Slide Local Matter APK
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'matter/prepare.py'
 permissions:
   contents: read
 jobs:
