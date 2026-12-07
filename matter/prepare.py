@@ -31,6 +31,12 @@ needle = "mCommissioningWindowManager.OpenBasicCommissioningWindow(initParams.di
 assert source.count(needle) == 1
 server.write_text(source.replace(needle, "mCommissioningWindowManager.OpenBasicCommissioningWindow("
                                  "initParams.discoveryTimeout, CommissioningWindowAdvertisement::kDnssdOnly)"))
+builder = sdk / "scripts/build/builders/android.py"
+source = builder.read_text()
+needle = "    def gradlewBuildExampleAndroid(self):\n"
+assert source.count(needle) == 1
+builder.write_text(source.replace(needle, needle + '        if self.app.ExampleName() == "virtual-device-app":\n'
+                                  '            return\n'))
 zap = example / "virtual-device-common/virtual-device-app.zap"
 model = json.loads(zap.read_text())
 endpoint = model["endpointTypes"][1]

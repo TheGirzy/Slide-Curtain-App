@@ -12,5 +12,8 @@ mkdir -p /src/app/libs /src/app/src/main/jniLibs
 cp "$libs"/*.jar /src/app/libs/
 cp -R "$libs"/jniLibs/. /src/app/src/main/jniLibs/
 cd /src
+if [ ! -f "$ANDROID_HOME/platforms/android-36/android.jar" ]; then
+    sdkmanager "platforms;android-36"
+fi
 chmod +x gradlew
 ./gradlew --no-daemon :app:assembleDebug
