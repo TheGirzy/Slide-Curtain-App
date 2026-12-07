@@ -1,0 +1,30 @@
+name: Build Android Matter accessory SDK
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/matter-android.yml'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    container: ghcr.io/project-chip/chip-build-android:215
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: project-chip/connectedhomeip
+          ref: 5cd3edccaeea04a8cd4f56aecb97962cb1d5811f
+          persist-credentials: false
+      - uses: ./.github/actions/checkout-submodules-and-bootstrap
+        with:
+          platform: android
+      - run: ./scripts/run_in_build_env.sh "./scripts/build/build_examples.py --target android-arm64-virtual-device-app build"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-matter-accessory-sdk
+          if-no-files-found: error
+          path: |
+            out/android-arm64-virtual-device-app/lib/
+            examples/virtual-device-app/android/App/app/libs/
