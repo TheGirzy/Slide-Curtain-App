@@ -20,16 +20,9 @@ A Kotlin and Jetpack Compose controller for Wi-Fi-connected Slide curtain motors
 7. Add other motors and repeat on other phones. Store the same inversion preference on each controller. The motion calibration belongs to the motor. Power-cycle once and check endpoints to confirm retention on your revision. The app does not set motor-current thresholds or rewrite firmware.
 8. For a useful acceptance check, command 35% on one phone and watch the other phone while the curtain moves. Try Stop during normal travel. Repeat with the router's WAN disconnected and its Wi-Fi still on. Test group commands with one motor unplugged to check per-motor feedback.
 
-## Google Home with the 0.3 phone relay
+## Google Home over Matter
 
-For one curtain tile shared by two phones, follow the [subscription-free Google Home setup](relay/SETUP.md). The remote coordinator uses HTTPS and can run outside the curtain network.
-
-## Optional Home Assistant route
-
-1. Run Home Assistant on an always-on machine on the motor LAN. Open Settings → Devices & services → Add integration → Slide Local.
-2. Add each motor using its IP and code when required. Test the cover's Open, Close, Stop and percentage commands. Match the integration's **Invert position** option to the physical direction.
-3. In Home Assistant's voice assistant settings connect Google Home using the hosted Home Assistant Link subscription, then expose the curtain cover entities. In Google Home, link the Home Assistant service via Works with Google Home and assign each curtain to its room.
-4. Test “Open the bedroom curtains halfway” and verify the resulting percentage in Android. Google account linking and voice services need internet. The Android app and Home Assistant’s local motor commands can run during a WAN outage. Free self-managed Google linking requires a Google developer project and an externally reachable HTTPS Home Assistant instance.
+See the [Matter pairing guide](matter/SETUP.md).
 
 ## Implementation
 

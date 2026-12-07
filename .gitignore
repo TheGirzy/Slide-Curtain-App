@@ -8,3 +8,6 @@ local.properties
 slide-private.json*
 *.keystore
 *.jks
+
+app/libs/*.jar
+app/src/main/jniLibs/

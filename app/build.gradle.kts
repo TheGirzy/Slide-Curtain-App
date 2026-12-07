@@ -10,12 +10,13 @@ android {
         applicationId = "nl.slide.local"
         minSdk = 33
         targetSdk = 36
-        versionCode = 3
-        versionName = "0.3"
+        versionCode = 4
+        versionName = "0.4"
     }
     buildFeatures { compose = true }
 }
 dependencies {
+    implementation(fileTree("libs") { include("*.jar") })
     implementation(platform("androidx.compose:compose-bom:2025.05.01"))
     implementation("androidx.compose.material3:material3")
     implementation("androidx.activity:activity-compose:1.10.1")

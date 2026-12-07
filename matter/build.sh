@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -eo pipefail
+./scripts/checkout_submodules.py --platform android --shallow
+python3 /src/matter/prepare.py "$PWD"
+source scripts/bootstrap.sh
+./scripts/build/build_examples.py --target android-arm64-virtual-device-app build
+libs=examples/virtual-device-app/android/App/app/libs
+mkdir -p /src/app/libs /src/app/src/main/jniLibs
+cp "$libs"/*.jar /src/app/libs/
+cp -R "$libs"/jniLibs/. /src/app/src/main/jniLibs/
+cd /src
+chmod +x gradlew
+./gradlew --no-daemon :app:assembleDebug

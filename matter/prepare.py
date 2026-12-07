@@ -1,0 +1,35 @@
+"""Adapt the pinned upstream virtual accessory build to a position-aware curtain."""
+import json
+from pathlib import Path
+import shutil
+import sys
+
+sdk = Path(sys.argv[1]).resolve()
+example = sdk / "examples/virtual-device-app"
+android = example / "android"
+shutil.copyfile(Path(__file__).with_name("SlideCover.cpp"), android / "java/SlideCover.cpp")
+build = android / "BUILD.gn"
+source = build.read_text()
+needle = '    "java/AppImpl.cpp",'
+assert source.count(needle) == 1
+build.write_text(source.replace(needle, needle + '\n    "java/SlideCover.cpp",'))
+zap = example / "virtual-device-common/virtual-device-app.zap"
+model = json.loads(zap.read_text())
+endpoint = model["endpointTypes"][1]
+kind = dict(endpoint["deviceTypeRef"], code=514, name="MA-windowcovering", label="MA-windowcovering")
+endpoint.update(deviceTypeRef=kind, deviceTypes=[kind], deviceVersions=[3], deviceIdentifiers=[514],
+                deviceTypeName=kind["name"], deviceTypeCode=514, name=kind["name"])
+model["endpoints"][1]["endpointTypeName"] = kind["name"]
+cover = next(cluster for cluster in endpoint["clusters"] if cluster["code"] == 258)
+for attr in cover["attributes"]:
+    if attr["name"] == "FeatureMap":
+        attr["defaultValue"] = "0x00000005"
+    if attr["name"] == "Type":
+        attr["defaultValue"] = "0x04"
+    if attr["name"] == "EndProductType":
+        attr["defaultValue"] = "0x06"
+    if attr["name"] == "ConfigStatus":
+        attr["defaultValue"] = "0x0B"
+for cmd in cover["commands"]:
+    cmd["isEnabled"] = int(cmd["name"] in {"UpOrOpen", "DownOrClose", "StopMotion", "GoToLiftPercentage"})
+zap.write_text(json.dumps(model, indent=2) + '\n')

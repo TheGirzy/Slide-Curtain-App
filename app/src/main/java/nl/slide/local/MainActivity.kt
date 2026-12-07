@@ -61,10 +61,10 @@ private fun App(vm: Curtains) {
         verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (page != "home") TextButton(onClick = { page = "home" }) { Text("Back") }
-            Text(when(page) { "add" -> "Add curtain"; "setup" -> "Mount & calibrate"; "relay" -> "Google Home relay"; else -> "Curtains" },
+            Text(when(page) { "add" -> "Add curtain"; "setup" -> "Mount & calibrate"; "relay" -> "Google Home (Matter)"; else -> "Curtains" },
                 style = MaterialTheme.typography.headlineMedium)
         }
-        if (page == "relay") { RelaySettings() } else if (page == "add") {
+        if (page == "relay") { MatterSettings(vm.motors) } else if (page == "add") {
             Add(vm) { selected = it.id; page = "setup" }
         } else if (page == "setup" && m != null) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -98,7 +98,7 @@ private fun App(vm: Curtains) {
                 MotorCard(vm,device) { selected = device.id; page = "setup" }
             } }
             Button(onClick = { page = "add" }) { Text("+  Add curtain") }
-            OutlinedButton(onClick = { page = "relay" }) { Text("Google Home relay") }
+            OutlinedButton(onClick = { page = "relay" }) { Text("Google Home (Matter)") }
         }
     }
 }

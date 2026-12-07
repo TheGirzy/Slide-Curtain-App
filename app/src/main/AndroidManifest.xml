@@ -5,8 +5,9 @@
     <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE"/>
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE"/>
     <application android:icon="@mipmap/curtain" android:allowBackup="false" android:label="Slide Local" android:usesCleartextTraffic="true" android:theme="@style/SlideTheme">
-        <service android:name=".RelayService" android:exported="false" android:foregroundServiceType="connectedDevice"/>
+        <service android:name=".MatterService" android:exported="false" android:foregroundServiceType="connectedDevice"/>
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
         </activity>
