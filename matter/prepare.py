@@ -13,6 +13,13 @@ source = build.read_text()
 needle = '    "java/AppImpl.cpp",'
 assert source.count(needle) == 1
 build.write_text(source.replace(needle, needle + '\n    "java/SlideCover.cpp",'))
+app_impl = android / "java/AppImpl.cpp"
+source = app_impl.read_text()
+source = source.replace("    chip::DeviceLayer::PlatformMgr().AddEventHandler(",
+                        "    (void) chip::DeviceLayer::PlatformMgr().AddEventHandler(")
+source = source.replace("    Server::GetInstance().GetFabricTable().AddFabricDelegate(",
+                        "    (void) Server::GetInstance().GetFabricTable().AddFabricDelegate(")
+app_impl.write_text(source)
 server = sdk / "src/app/server/Server.cpp"
 source = server.read_text()
 needle = "mCommissioningWindowManager.OpenBasicCommissioningWindow(initParams.discoveryTimeout)"
