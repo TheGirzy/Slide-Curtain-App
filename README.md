@@ -41,3 +41,7 @@ See the [Matter pairing guide](matter/SETUP.md).
 ## References
 
 [Slide Local integration](https://www.home-assistant.io/integrations/slide_local/) · [Stock RPC examples](https://vdbrink.github.io/projects/slide_smart_curtains) · [Local reference client](https://github.com/ualex73/goslide-api/blob/master/goslideapi/goslideapi.py) · [SLD_PRO setup notes](https://www.robbshop.nl/media/55/cf/3d/1718151031/SLD_PRO_download_4.pdf) · [Google Home linking](https://www.home-assistant.io/integrations/google_assistant/)
+
+## License
+
+[MIT](LICENSE): use, change and share it freely, and keep the copyright notice in it. The Matter SDK and other dependencies keep their own licenses.
