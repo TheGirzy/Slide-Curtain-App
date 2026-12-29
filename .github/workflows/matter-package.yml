@@ -1,10 +1,6 @@
 name: Package Slide Local with existing Matter SDK
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'app/**'
-      - '.github/workflows/matter-package.yml'
 permissions:
   actions: read
   contents: read

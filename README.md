@@ -4,6 +4,13 @@ A Kotlin and Jetpack Compose controller for Wi-Fi-connected Slide curtain motors
 
 ## Build and install
 
+Slide Local bundles a native ARM64 Matter library. Build it on a local Linux host or WSL with the Android SDK and NDK installed for that host, then package the APK in Android Studio on Windows. The first native build needs network access to fetch the upstream SDK and its dependencies.
+
+1. Prepare a local checkout of the Matter SDK at commit `5cd3edccaeea04a8cd4f56aecb97962cb1d5811f`. Set `ANDROID_HOME` and `ANDROID_NDK_HOME` to the Linux SDK and NDK directories.
+2. From the app directory as seen by Linux or WSL, run `MATTER_SDK_DIR=/path/to/connectedhomeip bash matter/build.sh --sdk-only`. The script copies the compiled library and bindings into the app. Repeat this step when changing the native Matter code or endpoint configuration.
+
+After the native SDK build:
+
 1. Open this directory in Android Studio with Android Gradle Plugin 8.10 support. Select JDK 17 for Gradle and install Android SDK Platform 36 in SDK Manager. Allow Gradle to download its dependencies on the first build.
 2. Connect an Android 13 or later phone, enable USB debugging, and approve the computer on the phone.
 3. Select the app configuration and press Run. Alternatively run `.\gradlew.bat :app:installDebug` from PowerShell. Use `:app:assembleDebug` to produce `app/build/outputs/apk/debug/app-debug.apk`.

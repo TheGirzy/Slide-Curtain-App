@@ -10,8 +10,9 @@ android {
         applicationId = "nl.slide.local"
         minSdk = 33
         targetSdk = 36
-        versionCode = 4
-        versionName = "0.4"
+        versionCode = 13
+        versionName = "1.3"
+        ndk { abiFilters += "arm64-v8a" }
     }
     buildFeatures { compose = true }
     compileOptions {
@@ -20,6 +21,25 @@ android {
     }
 }
 kotlin { jvmToolchain(17) }
+
+tasks.named("preBuild") {
+    val requiredMatterFiles = listOf(
+        "libs/AndroidPlatform.jar",
+        "libs/CHIPAppServer.jar",
+        "libs/DeviceApp.jar",
+        "libs/OnboardingPayload.jar",
+        "src/main/jniLibs/arm64-v8a/libDeviceApp.so",
+        "src/main/jniLibs/arm64-v8a/libc++_shared.so"
+    ).map { layout.projectDirectory.file(it) }
+    doFirst {
+        val missing = requiredMatterFiles.filterNot { it.asFile.isFile }
+        check(missing.isEmpty()) {
+            "Build the native Matter SDK first. See README.md. Missing " +
+                missing.joinToString { it.asFile.name }
+        }
+    }
+}
+
 dependencies {
     implementation(fileTree("libs") { include("*.jar") })
     implementation(platform("androidx.compose:compose-bom:2025.05.01"))
